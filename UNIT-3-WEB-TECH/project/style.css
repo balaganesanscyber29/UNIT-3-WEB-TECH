@@ -1,0 +1,123 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #4a90e2;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+    font-weight: bold;
+}
+
+.hero {
+    height: 60vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 2rem;
+    position: relative;
+    text-align: center;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.6);
+    z-index: -1;
+}
+
+/* Different background per page */
+body.index .hero::before {
+    background-image: url("College campus.png");
+}
+body.about .hero::before {
+    background-image: url("about.png");
+}
+body.events .hero::before {
+    background-image: url("events.png");
+}
+body.tips .hero::before {
+    background-image: url("tips.png");
+}
+body.contact .hero::before {
+    background-image: url("contact.png");
+}
+
+main {
+    padding: 20px;
+    max-width: 800px;
+    margin: auto;
+}
+
+footer {
+    background: #333;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+/* NAV FLEX */
+.nav-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Dark button */
+#darkToggle {
+    padding: 5px 10px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+}
+
+/* Sticky header */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+/* Shrink effect */
+header.shrink {
+    padding: 10px;
+    background-color: #357ABD;
+}
+
+/* Dark Mode */
+body.dark {
+    background-color: #121212;
+    color: white;
+}
+
+body.dark header {
+    background-color: #1f1f1f;
+}
+
+body.dark footer {
+    background-color: #1f1f1f;
+}
+/* Scroll Reveal Effect */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
